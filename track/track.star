@@ -88,13 +88,3 @@ rails = mo.array(rail, id = "rails", count = 2, step_translate = [0.0, 0.0, 2 * 
 
 mo.output("rails", rails)
 mo.output("sleepers", sleepers)
-
-# Substitutes for the gauge and for "head and foot centered on the web":
-# both are positions that follow the knob, which a requirements threshold
-# cannot compute, so they are checked here per rail.
-for i in range(2):
-    z = (2 * i - 1) * rail_z
-    for part in ["head", "web", "foot"]:
-        mo.assert_extent(id = "rail_%d_%s_on_axis" % (i, part), faces = ["rails", part, i], measure = "center_z", value = z)
-mo.assert_extent(id = "gauge_left_inner_face", faces = ["rails", "head_pos_z", 0], measure = "max_z", value = -gauge / 2)
-mo.assert_extent(id = "gauge_right_inner_face", faces = ["rails", "head_neg_z", 1], measure = "min_z", value = gauge / 2)

@@ -31,6 +31,20 @@ mo.assert_extent(id = "foot_width", faces = ["rails", "foot"], measure = "size_z
 mo.assert_extent(id = "foot_height", faces = ["rails", "foot"], measure = "size_y", every = True, value = FOOT_HEIGHT)
 mo.assert_extent(id = "rails_width", outputs = ["rails"], measure = "size_z", max = RAILS_MAX_WIDTH)
 
+# The gauge is the gap between the inner faces of the two heads; head, web
+# and foot sit on each rail's axis. Both follow the knob.
+mo.assert_extent(id = "gauge_left_inner_face", faces = ["rails", "head_pos_z", 0], measure = "max_z", value = mo.param_value("gauge", scale = -0.5))
+mo.assert_extent(id = "gauge_right_inner_face", faces = ["rails", "head_neg_z", 1], measure = "min_z", value = mo.param_value("gauge", scale = 0.5))
+for i in range(2):
+    side = 2 * i - 1
+    for part in ["head", "web", "foot"]:
+        mo.assert_extent(
+            id = "rail_%d_%s_on_axis" % (i, part),
+            faces = ["rails", part, i],
+            measure = "center_z",
+            value = mo.param_value("gauge", scale = side * 0.5, offset = side * HEAD_WIDTH / 2),
+        )
+
 # Sleepers
 mo.assert_count(id = "sleeper_count", outputs = ["sleepers"], value = SLEEPER_COUNT)
 mo.assert_extent(id = "sleeper_length", outputs = ["sleepers"], measure = "size_z", every = True, value = SLEEPER_LENGTH)
